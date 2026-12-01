@@ -528,7 +528,7 @@ public class Main {
             System.out.println("Your order is empty.");
             return false;
         }
-        // I will see if types of products are in the order
+        // I will check if types of products are in the order
         boolean hasSandwich = false; // checks if the customer add sandwich and initialize ti false because I do not know if checked the order yet.
         boolean hasDrink = false;  // check if the customer add drink
         boolean hasChips = false;  // check if the customer add chips
@@ -570,8 +570,19 @@ public class Main {
         System.out.printf("Order Total: $%.2f%n", total);
         System.out.println("================================");
 
-        System.out.println("Checkout display completed.");
-        return true;
+        //ask the customer to confirm the order
+        System.out.println("\nWould you like to confirm your order? (yes/no): ");
+        String confirmation = scanner.nextLine();
+        if (confirmation.trim().equalsIgnoreCase("yes")) {
+            //save the receipt
+            Recieptwriter.saveReceipt(products);
+            System.out.println("Thank you for your order!");
+            return true;
+        } else {
+            System.out.println("Order not confirmed.");
+            System.out.println("You can make changes to your order.");
+            return false;
+        }
     }
 
     // Validate numeric menu choices
