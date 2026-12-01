@@ -22,11 +22,8 @@ public class Sandwich extends Product {
 
     // Constructor
     public Sandwich() {
-
-        // Call the Product constructor
         super("Sandwich");
 
-        // Create empty lists
         meats = new ArrayList<>();
         extraMeats = new ArrayList<>();
 
@@ -82,12 +79,10 @@ public class Sandwich extends Product {
     // Add an extra portion of meat
     public void addExtraMeat(String meat) {
 
-        // Make sure the meat has a regular portion
         if (!meats.contains(meat)) {
             meats.add(meat);
         }
 
-        // Store the extra portion
         extraMeats.add(meat);
     }
 
@@ -99,12 +94,10 @@ public class Sandwich extends Product {
     // Add an extra portion of cheese
     public void addExtraCheese(String cheese) {
 
-        // Make sure the cheese has a regular portion
         if (!cheeses.contains(cheese)) {
             cheeses.add(cheese);
         }
 
-        // Store the extra portion
         extraCheeses.add(cheese);
     }
 
@@ -138,12 +131,12 @@ public class Sandwich extends Product {
         return extraCheeses;
     }
 
-    // Return regular toppings
+    // Return selected toppings
     public ArrayList<String> getToppings() {
         return toppings;
     }
 
-    // Return sauces
+    // Return selected sauces
     public ArrayList<String> getSauces() {
         return sauces;
     }
@@ -202,34 +195,47 @@ public class Sandwich extends Product {
         // Add extra cheese charges
         price += extraCheeses.size() * extraCheesePrice;
 
-        // Regular toppings and sauces are included
+        // Toppings and sauces are included
         return price;
     }
 
-    // Display sandwich information
+    // Format a list of selections
+    private String formatSelections(ArrayList<String> selections) {
+
+        if (selections.isEmpty()) {
+            return "None";
+        }
+
+        return String.join(", ", selections);
+    }
+
     // Display sandwich information
     @Override
     public String toString() {
 
-        return "Sandwich" +
-                "\nSize: " + size + " inches" +
-                "\nBread: " + bread +
-                "\nToasted: " + toasted +
-                "\nMeats: " + meats +
-                "\nExtra Meats: " + extraMeats +
-                "\nCheeses: " + cheeses +
-                "\nExtra Cheeses: " + extraCheeses +
-                "\nToppings: " + toppings +
-                "\nSauces: " + sauces;
+        return "\n========================================" +
+                "\n             SANDWICH DETAILS" +
+                "\n========================================" +
+                "\nSize:          " + size + " inches" +
+                "\nBread:         " + bread +
+                "\nToasted:       " + (toasted ? "Yes" : "No") +
+                "\n----------------------------------------" +
+                "\nMeats:         " + formatSelections(meats) +
+                "\nExtra Meats:   " + formatSelections(extraMeats) +
+                "\nCheeses:       " + formatSelections(cheeses) +
+                "\nExtra Cheeses: " + formatSelections(extraCheeses) +
+                "\nToppings:      " + formatSelections(toppings) +
+                "\nSauces:        " + formatSelections(sauces) +
+                "\n========================================";
     }
 }
 
 /*
-GIT COMMANDS — Run these in the terminal after testing:
+GIT COMMANDS — Run these after testing:
 
 git add src/main/java/com/pluralsight/model/Sandwich.java
 
-git commit -m "Create complete Sandwich class"
+git commit -m "Improve sandwich display formatting"
 
 git push origin main
 */

@@ -3,12 +3,13 @@ package com.pluralsight.model;
 // Chips inherits from Product
 public class Chips extends Product {
 
+    // Store the chip type
     private String type;
 
     // Constructor
     public Chips(String type) {
         super("Chips");
-        this.type = type;
+        setType(type);
     }
 
     // Get the chip type
@@ -16,8 +17,14 @@ public class Chips extends Product {
         return type;
     }
 
-    // Change the chip type
+    // Set the chip type
     public void setType(String type) {
+        if (type == null || type.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Chip type cannot be empty."
+            );
+        }
+
         this.type = type;
     }
 
@@ -30,6 +37,12 @@ public class Chips extends Product {
     // Display chips information
     @Override
     public String toString() {
-        return "Chips: " + type;
+        return "\n========================================" +
+                "\n              CHIPS DETAILS" +
+                "\n========================================" +
+                "\nProduct: " + getName() +
+                "\nType: " + type +
+                "\nPrice: $" + String.format("%.2f", getPrice()) +
+                "\n========================================";
     }
 }

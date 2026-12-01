@@ -4,16 +4,24 @@ import com.pluralsight.model.Product;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
+// Responsible for saving customer receipts
 public class Recieptwriter {
 
     // Save the order receipt in a text file
     public static void saveReceipt(ArrayList<Product> products) {
+
+        // Check that the order contains products
+        if (products == null || products.isEmpty()) {
+            System.out.println("Cannot save an empty receipt.");
+            return;
+        }
 
         // Get the current date and time
         LocalDateTime now = LocalDateTime.now();
@@ -40,8 +48,8 @@ public class Recieptwriter {
             Path receiptFile = receiptFolder.resolve(fileName);
 
             // Open the file and write the receipt
-            try (BufferedWriter writer =
-                         Files.newBufferedWriter(receiptFile)) {
+            try (BufferedWriter writer = Files.newBufferedWriter(
+                    receiptFile, StandardCharsets.UTF_8)) {
 
                 writer.write("========================================");
                 writer.newLine();
@@ -67,20 +75,26 @@ public class Recieptwriter {
                     writer.write("Product #" + (i + 1));
                     writer.newLine();
 
+                    // Write product information
                     writer.write(product.toString());
                     writer.newLine();
 
+                    // Write product price
                     writer.write(
-                            String.format("Price: $%.2f", product.getPrice())
+                            String.format(
+                                    "Price: $%.2f",
+                                    product.getPrice()
+                            )
                     );
                     writer.newLine();
 
                     writer.newLine();
 
+                    // Add product price to the total
                     total += product.getPrice();
                 }
 
-                // Write the final total
+                // Write the final order total
                 writer.write("----------------------------------------");
                 writer.newLine();
 
@@ -96,12 +110,15 @@ public class Recieptwriter {
                 writer.write("========================================");
             }
 
+            // Confirm that the receipt was saved
             System.out.println("Receipt saved successfully!");
-            System.out.println("Receipt location: "
-                    + receiptFolder.resolve(fileName));
+            System.out.println(
+                    "Receipt location: " + receiptFolder.resolve(fileName)
+            );
 
         } catch (IOException e) {
 
+            // Display an error if the receipt cannot be saved
             System.out.println("Error saving receipt: " + e.getMessage());
         }
     }

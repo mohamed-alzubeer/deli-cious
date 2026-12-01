@@ -37,3 +37,5 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# Generated customer receipts
+receipts/

@@ -1,19 +1,28 @@
 package com.pluralsight.model;
-//abstract parent class for Sandwich, Drink and Chips and I used abstract because will inherit from parent class
+
+// Abstract parent class for Sandwich, Drink, and Chips
 public abstract class Product {
 
+    // Product name cannot be changed after creation
     private final String name;
-    //create the contructor
-    public Product(String name) {
-        this.name = name;
 
+    // Constructor
+    public Product(String name) {
+
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Product name cannot be empty."
+            );
+        }
+
+        this.name = name;
     }
 
-    //return the product name
- public String getName() {
+    // Return the product name
+    public String getName() {
         return name;
- }
- //each child class must provide its own price
-    public abstract double getPrice();
+    }
 
+    // Every child class must provide its own price
+    public abstract double getPrice();
 }
