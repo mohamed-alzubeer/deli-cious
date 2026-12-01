@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import com.pluralsight.model.Chips;
 import com.pluralsight.model.Drink;
 import com.pluralsight.model.Product;
 import com.pluralsight.model.Sandwich;
@@ -53,7 +54,7 @@ public class Main {
     public static void startNewOrder() {
 
         // Product is the parent class.
-        // We can store Sandwich and Drink objects in this list.
+        // We can store Sandwich, Drink and Chips objects in this list.
         ArrayList<Product> products = new ArrayList<>();
 
         boolean ordering = true;
@@ -63,7 +64,8 @@ public class Main {
             System.out.println("\n========== NEW ORDER ==========");
             System.out.println("1) Add Sandwich");
             System.out.println("2) Add Drink");
-            System.out.println("3) Checkout");
+            System.out.println("3) Add Chips");
+            System.out.println("4) Checkout");
             System.out.println("0) Cancel Order");
             System.out.print("Choose an option: ");
 
@@ -84,10 +86,8 @@ public class Main {
 
                 case "2":
 
-                    // Create a drink
+                    // Create a drink and add it to the products list
                     Drink drink = createDrink();
-
-                    // Add drink to the products list
                     products.add(drink);
 
                     System.out.println("\nDrink added successfully!");
@@ -95,8 +95,18 @@ public class Main {
 
                 case "3":
 
-                    checkout(products);
-                    ordering = false;
+                    // Create chips and add them to the products list
+                    Chips chips = createChips();
+                    products.add(chips);
+
+                    System.out.println("\nChips added successfully!");
+                    break;
+
+                case "4":
+
+                    if(checkout(products)) {
+                        ordering = false;
+                    }
                     break;
 
                 case "0":
@@ -486,16 +496,60 @@ public class Main {
         return new Drink("Drink", size, flavor);
     }
 
+    // Create and customize chips
+    public static Chips createChips() {
+
+        System.out.println("\n========== CHIPS ==========");
+        System.out.println("1) BBQ");
+        System.out.println("2) Sour Cream");
+        System.out.println("3) Salt and Vinegar");
+        System.out.println("4) Classic");
+
+        String choice = getChoice("Choose chips: ", 1, 4);
+
+        String[] chipTypes = {
+                "BBQ",
+                "Sour Cream",
+                "Salt and Vinegar",
+                "Classic"
+        };
+
+        String type = chipTypes[Integer.parseInt(choice) - 1];
+
+        return new Chips(type);
+    }
+
     // Display checkout
-    public static void checkout(ArrayList<Product> products) {
+    public static boolean checkout(ArrayList<Product> products) {
 
         System.out.println("\n========== CHECKOUT ==========");
-
+        //check if weather the order is empty
         if (products.isEmpty()) {
-
             System.out.println("Your order is empty.");
-            return;
+            return false;
         }
+        // I will see if types of products are in the order
+        boolean hasSandwich = false; // checks if the customer add sandwich and initialize ti false because I do not know if checked the order yet.
+        boolean hasDrink = false;  // check if the customer add drink
+        boolean hasChips = false;  // check if the customer add chips
+        // examine every product in the order
+        for (Product product : products) {
+            if (product instanceof Sandwich) {
+                hasSandwich = true;
+            } else if (product instanceof Drink) {
+                hasDrink = true;
+            } else if (product instanceof Chips) {
+                hasChips = true;
+            }
+        }
+
+        // Validate the order
+        // If there is no sandwich, the customer must have a drink or chips
+        if (!hasSandwich && !(hasDrink || hasChips)) {
+            System.out.println("An order without a sandwich must include a drink or chips.");
+            return false;
+        }
+        //calculate the order total
 
         double total = 0;
 
@@ -511,14 +565,13 @@ public class Main {
 
             total += product.getPrice();
         }
-
+        //display the final total
         System.out.println("\n================================");
-
         System.out.printf("Order Total: $%.2f%n", total);
-
         System.out.println("================================");
 
         System.out.println("Checkout display completed.");
+        return true;
     }
 
     // Validate numeric menu choices
@@ -550,9 +603,9 @@ public class Main {
 }
 
 /*
-GIT COMMANDS — Run these in the terminal after testing:
+GIT COMMANDS — Run these after testing:
 
 git add src/main/java/com/pluralsight/Main.java
-git commit -m "Add drink ordering and polymorphic checkout"
+git commit -m "Add chips ordering to the menu"
 git push origin main
 */
