@@ -207,6 +207,7 @@ public class Sandwich extends Product {
     }
 
     // Display sandwich information
+    // Display sandwich information
     @Override
     public String toString() {
 
@@ -219,8 +220,7 @@ public class Sandwich extends Product {
                 "\nCheeses: " + cheeses +
                 "\nExtra Cheeses: " + extraCheeses +
                 "\nToppings: " + toppings +
-                "\nSauces: " + sauces +
-                "\nPrice: $" + String.format("%.2f", getPrice());
+                "\nSauces: " + sauces;
     }
 }
 
